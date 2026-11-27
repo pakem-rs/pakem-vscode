@@ -4,7 +4,6 @@
   "description": "Syntax highlighting, modern snippets, and formatting for Pakem Framework, Pakem Blade (.blade.rs), Indonesian Script (.is), and Rust controllers/models.",
   "version": "0.1.0",
   "publisher": "pakem-rs",
-  "icon": "icon.png",
   "engines": {
     "vscode": "^1.75.0"
   },
