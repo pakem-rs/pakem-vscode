@@ -1,0 +1,145 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Pakem Blade",
+  "scopeName": "text.html.pakem.blade",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#raw-echo" },
+    { "include": "#escaped-echo" },
+    { "include": "#directives" },
+    { "include": "#components" },
+    { "include": "text.html.basic" }
+  ],
+  "repository": {
+    "comments": {
+      "name": "comment.block.blade",
+      "begin": "\\{\\{--",
+      "end": "--\\}\\}",
+      "patterns": []
+    },
+    "raw-echo": {
+      "name": "meta.tag.blade.raw",
+      "begin": "\\{!!\\s*",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.tag.begin.blade" }
+      },
+      "end": "\\s*!!\\}",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.tag.end.blade" }
+      },
+      "patterns": [
+        { "include": "#expressions" }
+      ]
+    },
+    "escaped-echo": {
+      "name": "meta.tag.blade.escaped",
+      "begin": "\\{\\{\\s*",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.tag.begin.blade" }
+      },
+      "end": "\\s*\\}\\}",
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.tag.end.blade" }
+      },
+      "patterns": [
+        { "include": "#expressions" }
+      ]
+    },
+    "directives": {
+      "patterns": [
+        {
+          "name": "keyword.control.directive.blade",
+          "match": "@(extends|section|endsection|yield|hasSection|push|endpush|prepend|endprepend|stack|once|endonce|include|includeIf|includeWhen|includeUnless|each|vite|productionShield|csrf|method|if|elseif|else|endif|unless|endunless|isset|endisset|empty|endempty|auth|endauth|guest|endguest|can|cannot|endcan|endcannot|role|endrole|production|endproduction|env|endenv|foreach|endforeach|forelse|empty|endforelse|for|endfor|while|endwhile|switch|case|default|break|endswitch|checked|selected|disabled|readonly|required|class|style|json|dump|dd|wasm|eval_is|is|script)\\b"
+        }
+      ]
+    },
+    "components": {
+      "patterns": [
+        {
+          "name": "meta.tag.component.self-closing.blade",
+          "match": "(<)(x-[a-zA-Z0-9_\\.-]+)([^>]*?)(/>)",
+          "captures": {
+            "1": { "name": "punctuation.definition.tag.begin.html" },
+            "2": { "name": "entity.name.tag.component.blade" },
+            "3": { "name": "meta.attribute.component.blade" },
+            "4": { "name": "punctuation.definition.tag.end.html" }
+          }
+        },
+        {
+          "name": "meta.tag.component.open.blade",
+          "match": "(<)(x-[a-zA-Z0-9_\\.-]+)([^>]*?)(>)",
+          "captures": {
+            "1": { "name": "punctuation.definition.tag.begin.html" },
+            "2": { "name": "entity.name.tag.component.blade" },
+            "3": { "name": "meta.attribute.component.blade" },
+            "4": { "name": "punctuation.definition.tag.end.html" }
+          }
+        },
+        {
+          "name": "meta.tag.component.close.blade",
+          "match": "(</)(x-[a-zA-Z0-9_\\.-]+)(>)",
+          "captures": {
+            "1": { "name": "punctuation.definition.tag.begin.html" },
+            "2": { "name": "entity.name.tag.component.blade" },
+            "3": { "name": "punctuation.definition.tag.end.html" }
+          }
+        },
+        {
+          "name": "meta.tag.component.slot.blade",
+          "match": "(<)(x-slot(?::[a-zA-Z0-9_\\.-]+)?)([^>]*?)(>)",
+          "captures": {
+            "1": { "name": "punctuation.definition.tag.begin.html" },
+            "2": { "name": "entity.name.tag.slot.blade" },
+            "3": { "name": "meta.attribute.slot.blade" },
+            "4": { "name": "punctuation.definition.tag.end.html" }
+          }
+        },
+        {
+          "name": "meta.tag.component.slot.close.blade",
+          "match": "(</)(x-slot)(>)",
+          "captures": {
+            "1": { "name": "punctuation.definition.tag.begin.html" },
+            "2": { "name": "entity.name.tag.slot.blade" },
+            "3": { "name": "punctuation.definition.tag.end.html" }
+          }
+        }
+      ]
+    },
+    "expressions": {
+      "patterns": [
+        {
+          "name": "variable.other.blade",
+          "match": "\\$[a-zA-Z_][a-zA-Z0-9_]*"
+        },
+        {
+          "name": "string.quoted.double.blade",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [{ "name": "constant.character.escape.blade", "match": "\\\\." }]
+        },
+        {
+          "name": "string.quoted.single.blade",
+          "begin": "'",
+          "end": "'",
+          "patterns": [{ "name": "constant.character.escape.blade", "match": "\\\\." }]
+        },
+        {
+          "name": "keyword.operator.filter.blade",
+          "match": "\\|"
+        },
+        {
+          "name": "support.function.filter.blade",
+          "match": "(rupiah|slug|uppercase|lowercase|limit|trim|date|json|trans)"
+        },
+        {
+          "name": "keyword.operator.ternary.blade",
+          "match": "\\?|:"
+        },
+        {
+          "name": "support.function.helper.blade",
+          "match": "(request|session|auth|route|mix|old|asset|url|now|date|compact)\\b"
+        }
+      ]
+    }
+  }
+}

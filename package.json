@@ -1,0 +1,84 @@
+{
+  "name": "pakem-vscode",
+  "displayName": "Pakem Framework Tools (Blade, Rust Snippets & Highlighting)",
+  "description": "Syntax highlighting, modern snippets, and formatting for Pakem Framework, Pakem Blade (.blade.rs), Indonesian Script (.is), and Rust controllers/models.",
+  "version": "0.1.0",
+  "publisher": "pakem-rs",
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets"
+  ],
+  "keywords": [
+    "pakem",
+    "blade",
+    "rust",
+    "laravel",
+    "snippets"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pakem-rs/pakem-vscode"
+  },
+  "homepage": "https://pakem.my.id",
+  "contributes": {
+    "languages": [
+      {
+        "id": "blade-rs",
+        "aliases": [
+          "Pakem Blade",
+          "blade-rs"
+        ],
+        "extensions": [
+          ".blade.rs",
+          ".blade.php"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "indonesian-script",
+        "aliases": [
+          "Indonesian Script",
+          "is"
+        ],
+        "extensions": [
+          ".is"
+        ]
+      }
+    ],
+    "grammars": [
+      {
+        "language": "blade-rs",
+        "scopeName": "text.html.pakem.blade",
+        "path": "./syntaxes/blade.tmLanguage.json",
+        "embeddedLanguages": {
+          "text.html": "html",
+          "source.css": "css",
+          "source.js": "javascript"
+        }
+      },
+      {
+        "language": "indonesian-script",
+        "scopeName": "source.is",
+        "path": "./syntaxes/indonesian_script.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "blade-rs",
+        "path": "./snippets/blade.json"
+      },
+      {
+        "language": "rust",
+        "path": "./snippets/rust.json"
+      },
+      {
+        "language": "indonesian-script",
+        "path": "./snippets/is.json"
+      }
+    ]
+  }
+}

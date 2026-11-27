@@ -1,0 +1,91 @@
+{
+  "Pakem Controller Web View": {
+    "prefix": "p:controller:view",
+    "body": [
+      "use pakem::prelude::*;",
+      "use axum::response::IntoResponse;",
+      "",
+      "pub struct ${1:Dashboard}Controller;",
+      "",
+      "impl ${1:Dashboard}Controller {",
+      "\tpub async fn index(req: Request) -> impl IntoResponse {",
+      "\t\tView::make(\"${2:dashboard.index}\")",
+      "\t\t\t.with(\"title\", \"${3:Dashboard}\")",
+      "\t\t\t.render(req)",
+      "\t\t\t.await",
+      "\t}",
+      "}"
+    ],
+    "description": "Pakem: Controller Render Blade View HTML (Unified Request Bundle)"
+  },
+  "Pakem Controller RESTful API": {
+    "prefix": "p:controller:api",
+    "body": [
+      "use pakem::prelude::*;",
+      "use crate::app::models::${1:contact}::${2:Contact};",
+      "",
+      "pub struct ${2:Contact}Controller;",
+      "",
+      "impl ${2:Contact}Controller {",
+      "\tpub async fn index(req: Request) -> PakemResult {",
+      "\t\tlet (page, per_page) = req.pagination();",
+      "\t\tlet paginator = ${2:Contact}::paginate(req.db(), page, per_page).await?;",
+      "\t\treq.paginate(paginator)",
+      "\t}",
+      "",
+      "\tpub async fn show(req: Request) -> PakemResult {",
+      "\t\tlet id = req.id_or_fail()?;",
+      "\t\tlet item = ${2:Contact}::find_or_fail(req.db(), id).await?;",
+      "\t\treq.ok(item)",
+      "\t}",
+      "}"
+    ],
+    "description": "Pakem: Controller RESTful API dengan PakemResult & Paginasi"
+  },
+  "Pakem Model": {
+    "prefix": "p:model",
+    "body": [
+      "use pakem::prelude::*;",
+      "",
+      "#[derive(Debug, Serialize, Deserialize, FromRow, Clone, Default, PakemModel)]",
+      "#[table(\"${1:users}\")]",
+      "pub struct ${2:User} {",
+      "\tpub id: i64,",
+      "\tpub name: String,",
+      "\tpub email: String,",
+      "\tpub created_at: Option<String>,",
+      "\tpub updated_at: Option<String>,",
+      "}"
+    ],
+    "description": "Pakem: Model ORM #[derive(PakemModel)]"
+  },
+  "Pakem Model Relation HasMany": {
+    "prefix": "p:relation:has_many",
+    "body": "has_many!(${1:Comment}, \"${2:post_id}\");",
+    "description": "Pakem ORM: Relasi One-to-Many"
+  },
+  "Pakem Model Relation BelongsTo": {
+    "prefix": "p:relation:belongs_to",
+    "body": "belongs_to!(${1:User}, \"${2:user_id}\");",
+    "description": "Pakem ORM: Relasi Belongs-to"
+  },
+  "Pakem Model Relation BelongsToMany": {
+    "prefix": "p:relation:belongs_to_many",
+    "body": "belongs_to_many!(${1:Role}, \"${2:user_roles}\", \"${3:user_id}\", \"${4:role_id}\");",
+    "description": "Pakem ORM: Relasi Many-to-Many"
+  },
+  "Pakem Route Web Group": {
+    "prefix": "p:routes:web",
+    "body": [
+      "use axum::routing::get;",
+      "use pakem::prelude::*;",
+      "use crate::app::controllers::${1:home}_controller::${2:HomeController};",
+      "",
+      "pub fn routes() -> Router {",
+      "\tRouter::new()",
+      "\t\t.route(\"/\", get(${2:HomeController}::index))",
+      "}"
+    ],
+    "description": "Pakem: Web Route Provider Group"
+  }
+}

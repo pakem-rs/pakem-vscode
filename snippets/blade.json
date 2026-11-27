@@ -1,0 +1,160 @@
+{
+  "Layout Extends": {
+    "prefix": "b:extends",
+    "body": [
+      "@extends('${1:layouts.app}')",
+      "",
+      "@section('title', '${2:Judul Halaman}')",
+      "",
+      "@section('content')",
+      "\t${0}",
+      "@endsection"
+    ],
+    "description": "Blade: Pewarisan Layout @extends dan @section"
+  },
+  "Section Block": {
+    "prefix": "b:section",
+    "body": [
+      "@section('${1:name}')",
+      "\t${0}",
+      "@endsection"
+    ],
+    "description": "Blade: Blok @section ... @endsection"
+  },
+  "Yield Content": {
+    "prefix": "b:yield",
+    "body": "@yield('${1:content}')",
+    "description": "Blade: Slot @yield"
+  },
+  "Include View": {
+    "prefix": "b:include",
+    "body": "@include('${1:view.name}', ['${2:key}' => ${3:\\$value}])",
+    "description": "Blade: Sub-view @include dengan parameter array"
+  },
+  "Include Compact": {
+    "prefix": "b:include:compact",
+    "body": "@include('${1:view.name}', compact('${2:user}'))",
+    "description": "Blade: Sub-view @include dengan compact()"
+  },
+  "Blade Component": {
+    "prefix": "b:component",
+    "body": [
+      "<x-${1:card} title=\"${2:Judul}\">",
+      "\t${0}",
+      "</x-${1:card}>"
+    ],
+    "description": "Blade: Komponen <x-...> ... </x-...>"
+  },
+  "Blade Component Self Closing": {
+    "prefix": "b:component:self",
+    "body": "<x-${1:alert} type=\"${2:warning}\" message=\"${3:Pesan}\" />",
+    "description": "Blade: Komponen Self-Closing <x-... />"
+  },
+  "Blade Component Slot": {
+    "prefix": "b:slot",
+    "body": [
+      "<x-slot:${1:header}>",
+      "\t${0}",
+      "</x-slot:${1:header}>"
+    ],
+    "description": "Blade: Named Slot <x-slot:name>"
+  },
+  "Production Shield": {
+    "prefix": "b:shield",
+    "body": "@productionShield",
+    "description": "Blade: Proteksi Anti-Inspect Element & Anti-DevTools"
+  },
+  "Vite Bundler": {
+    "prefix": "b:vite",
+    "body": "@vite(['${1:resources/css/app.css}', '${2:resources/js/app.js}'])",
+    "description": "Blade: Asset Bundler Vite Tag"
+  },
+  "CSRF Form Token": {
+    "prefix": "b:csrf",
+    "body": "@csrf",
+    "description": "Blade: Token Keamanan @csrf"
+  },
+  "Method Spoofing": {
+    "prefix": "b:method",
+    "body": "@method('${1|PUT,PATCH,DELETE|}')",
+    "description": "Blade: HTTP Method Spoofing @method('PUT')"
+  },
+  "If Directive": {
+    "prefix": "b:if",
+    "body": [
+      "@if(${1:\\$condition})",
+      "\t${0}",
+      "@endif"
+    ],
+    "description": "Blade: @if ... @endif"
+  },
+  "If Else Directive": {
+    "prefix": "b:ifelse",
+    "body": [
+      "@if(${1:\\$condition})",
+      "\t${2}",
+      "@else",
+      "\t${0}",
+      "@endif"
+    ],
+    "description": "Blade: @if ... @else ... @endif"
+  },
+  "Foreach Loop": {
+    "prefix": "b:foreach",
+    "body": [
+      "@foreach(${1:\\$items} as ${2:\\$item})",
+      "\t${0}",
+      "@endforeach"
+    ],
+    "description": "Blade: Perulangan @foreach"
+  },
+  "Forelse Loop": {
+    "prefix": "b:forelse",
+    "body": [
+      "@forelse(${1:\\$items} as ${2:\\$item})",
+      "\t${3}",
+      "@empty",
+      "\t<p>${4:Data tidak ditemukan.}</p>",
+      "@endforelse"
+    ],
+    "description": "Blade: Perulangan @forelse ... @empty"
+  },
+  "Auth Guest": {
+    "prefix": "b:auth",
+    "body": [
+      "@auth",
+      "\t<span>Halo, {{ auth()->user().name }}</span>",
+      "@endauth",
+      "@guest",
+      "\t<a href=\"/login\">Masuk</a>",
+      "@endguest"
+    ],
+    "description": "Blade: Pengecekan Login @auth & @guest"
+  },
+  "Stack and Push": {
+    "prefix": "b:push",
+    "body": [
+      "@push('${1:scripts}')",
+      "<script>",
+      "\t${0}",
+      "</script>",
+      "@endpush"
+    ],
+    "description": "Blade: @push('scripts') ... @endpush"
+  },
+  "Stack Render": {
+    "prefix": "b:stack",
+    "body": "@stack('${1:scripts}')",
+    "description": "Blade: @stack('name')"
+  },
+  "Wasm Directive": {
+    "prefix": "b:wasm",
+    "body": "@wasm('${1:plugin_name}', '${2:function_name}', ${3:\\$arg})",
+    "description": "Blade: Pemanggilan Plugin WASM @wasm"
+  },
+  "Indonesian Script Eval": {
+    "prefix": "b:eval_is",
+    "body": "@eval_is('${1:skrip.is}', '${2:fungsi}', ${3:\\$arg})",
+    "description": "Blade: Eksekusi Skrip Bahasa Indonesia @eval_is"
+  }
+}

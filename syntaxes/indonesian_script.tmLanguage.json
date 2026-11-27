@@ -1,0 +1,48 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Indonesian Script",
+  "scopeName": "source.is",
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.is",
+      "match": "//.*$"
+    },
+    {
+      "name": "comment.block.is",
+      "begin": "/\\*",
+      "end": "\\*/"
+    },
+    {
+      "name": "keyword.control.is",
+      "match": "\\b(fungsi|jika|kalau|selain_itu|selama|untuk|kembalikan|berhenti|lanjutkan|coba|tangkap|pilih|kasus)\\b"
+    },
+    {
+      "name": "storage.type.is",
+      "match": "\\b(variabel|tetap|biarkan)\\b"
+    },
+    {
+      "name": "constant.language.boolean.is",
+      "match": "\\b(benar|salah|kosong)\\b"
+    },
+    {
+      "name": "string.quoted.double.is",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [{ "name": "constant.character.escape.is", "match": "\\\\." }]
+    },
+    {
+      "name": "string.quoted.single.is",
+      "begin": "'",
+      "end": "'",
+      "patterns": [{ "name": "constant.character.escape.is", "match": "\\\\." }]
+    },
+    {
+      "name": "constant.numeric.is",
+      "match": "\\b[0-9]+(\\.[0-9]+)?\\b"
+    },
+    {
+      "name": "entity.name.function.is",
+      "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*(?=\\()"
+    }
+  ]
+}

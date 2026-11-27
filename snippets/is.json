@@ -1,0 +1,32 @@
+{
+  "IS Function": {
+    "prefix": "is:fungsi",
+    "body": [
+      "fungsi ${1:nama_fungsi}(${2:arg}) {",
+      "\t${0}",
+      "\tkembalikan ${3:hasil};",
+      "}"
+    ],
+    "description": "Indonesian Script: Definisi Fungsi"
+  },
+  "IS If Condition": {
+    "prefix": "is:jika",
+    "body": [
+      "jika ${1:kondisi} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Indonesian Script: Percabangan Jika"
+  },
+  "IS If Else Condition": {
+    "prefix": "is:jika:lain",
+    "body": [
+      "jika ${1:kondisi} {",
+      "\t${2}",
+      "} selain_itu {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Indonesian Script: Percabangan Jika Selain Itu"
+  }
+}
